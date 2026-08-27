@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ajmeer Khan Hacker King - Secure PDF Maker</title>
+
+<!-- jsPDF 4.2.1 -->
+<script src="https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js"></script>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    min-height:100vh;
+    font-family:Arial,sans-serif;
+    color:#fff;
+
+    background:
+        radial-gradient(circle at 10% 0%,#153b68 0%,transparent 32%),
+        radial-gradient(circle at 90% 100%,#45105c 0%,transparent 32%),
+        #030712;
+
+    padding:20px;
+}
+
+.container{
+    width:min(1100px,100%);
+    margin:auto;
+}
+
+.header{
+    text-align:center;
+    padding:20px 10px 28px;
+}
+
+.logo{
+    font-size:clamp(25px,6vw,46px);
+    font-weight:1000;
+
+    background:
+        linear-gradient(
+            90deg,
+            #00eaff,
+            #8b5cf6,
+            #ec4899,
+            #00eaff
+        );
+
+    background-size:300%;
+
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+
+    animation:gradientMove 5s linear infinite;
+}
+
+@keyframes gradientMove{
+    to{
+        background-position:300%;
+    }
+}
+
+.tagline{
+    margin-top:8px;
+    color:#94a3b8;
+    font-size:13px;
+}
+
+.card{
+    background:rgba(8,15,30,.94);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:24px;
+    padding:20px;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.45);
+
+    backdrop-filter:blur(18px);
+}
+
+.label{
+    display:block;
+    margin-bottom:8px;
+    color:#cbd5e1;
+    font-size:13px;
+    font-weight:800;
+}
+
+textarea{
+    width:100%;
+    min-height:270px;
+
+    resize:vertical;
+
+    padding:18px;
+
+    border-radius:17px;
+    border:1px solid #263653;
+
+    background:#020817;
+    color:#fff;
+
+    outline:none;
+
+    font-size:17px;
+    line-height:1.8;
+}
+
+textarea:focus{
+    border-color:#00eaff;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(0,234,255,.08);
+}
+
+.options{
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:12px;
+
+    margin-top:16px;
+}
+
+.option{
+    background:#0b1426;
+    border:1px solid #233451;
+
+    border-radius:14px;
+
+    padding:12px;
+}
+
+.option label{
+    display:block;
+    color:#94a3b8;
+    font-size:11px;
+    margin-bottom:7px;
+}
+
+select,
+input{
+    width:100%;
+
+    padding:11px;
+
+    border-radius:10px;
+
+    border:1px solid #2a3d5d;
+
+    background:#07101f;
+
+    color:#fff;
+
+    outline:none;
+}
+
+input:focus,
+select:focus{
+    border-color:#00eaff;
+}
+
+.passwordBox{
+    margin-top:16px;
+
+    padding:15px;
+
+    border-radius:16px;
+
+    border:1px solid #3b2a55;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(124,58,237,.12),
+            rgba(236,72,153,.07)
+        );
+}
+
+.passwordTitle{
+    font-weight:900;
+    margin-bottom:10px;
+}
+
+.passwordRow{
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:10px;
+}
+
+.check{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    margin-top:10px;
+
+    color:#aab7c8;
+    font-size:12px;
+}
+
+.check input{
+    width:auto;
+}
+
+.buttons{
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:10px;
+
+    margin-top:18px;
+}
+
+button{
+    border:none;
+
+    border-radius:13px;
+
+    padding:13px 10px;
+
+    color:#fff;
+
+    font-weight:900;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    filter:brightness(1.08);
+}
+
+.previewBtn{
+    background:
+        linear-gradient(135deg,#334155,#475569);
+}
+
+.pdfBtn{
+    background:
+        linear-gradient(135deg,#0369a1,#2563eb);
+}
+
+.downloadBtn{
+    background:
+        linear-gradient(135deg,#075985,#0ea5e9);
+}
+
+.shareBtn{
+    background:
+        linear-gradient(135deg,#166534,#22c55e);
+}
+
+.clearBtn{
+    background:
+        linear-gradient(135deg,#7f1d1d,#dc2626);
+}
+
+.status{
+    margin-top:16px;
+
+    min-height:22px;
+
+    text-align:center;
+
+    color:#7dd3fc;
+
+    font-size:13px;
+}
+
+.previewArea{
+    margin-top:22px;
+
+    padding:20px;
+
+    border-radius:18px;
+
+    background:#020617;
+
+    border:1px solid #17263c;
+}
+
+.previewHeader{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:12px;
+
+    color:#cbd5e1;
+    font-weight:900;
+}
+
+.paper{
+    width:min(100%,760px);
+
+    margin:auto;
+
+    background:#fff;
+
+    color:#111;
+
+    min-height:700px;
+
+    padding:70px;
+
+    border-radius:4px;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.45);
+
+    white-space:pre-wrap;
+
+    word-break:break-word;
+
+    line-height:1.8;
+
+    font-size:18px;
+
+    text-align:left;
+}
+
+.info{
+    margin-top:18px;
+
+    padding:15px;
+
+    border-radius:15px;
+
+    background:#07101e;
+
+    border:1px solid #17263c;
+
+    color:#8493a8;
+
+    font-size:12px;
+
+    line-height:1.8;
+}
+
+.footer{
+    text-align:center;
+
+    color:#526176;
+
+    padding:25px 0;
+
+    font-size:11px;
+}
+
+.toast{
+    position:fixed;
+
+    left:50%;
+    bottom:25px;
+
+    transform:
+        translate(-50%,20px);
+
+    opacity:0;
+
+    pointer-events:none;
+
+    padding:13px 20px;
+
+    border-radius:13px;
+
+    background:#111827;
+
+    border:1px solid #00eaff;
+
+    color:#fff;
+
+    font-size:13px;
+
+    font-weight:900;
+
+    z-index:9999;
+
+    transition:.25s;
+}
+
+.toast.show{
+    opacity:1;
+
+    transform:
+        translate(-50%,0);
+}
+
+@media(max-width:800px){
+
+    .options{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .buttons{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .paper{
+        padding:45px 30px;
+        min-height:600px;
+    }
+}
+
+@media(max-width:500px){
+
+    body{
+        padding:10px;
+    }
+
+    .card{
+        padding:13px;
+        border-radius:18px;
+    }
+
+    .options{
+        grid-template-columns:1fr;
+    }
+
+    .passwordRow{
+        grid-template-columns:1fr;
+    }
+
+    .buttons{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .paper{
+        padding:35px 22px;
+        min-height:520px;
+        font-size:16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header class="header">
+
+    <div class="logo">
+        👑 AJMEER KHAN HACKER KING
+    </div>
+
+    <div class="tagline">
+        Secure • Private • Client-Side PDF Maker
+    </div>
+
+</header>
+
+
+<div class="card">
+
+    <label class="label">
+        ✍️ Write Your Text
+    </label>
+
+    <textarea
+        id="text"
+        placeholder="یہاں اپنا text لکھیں..."></textarea>
+
+
+    <div class="options">
+
+        <div class="option">
+
+            <label>Page Size</label>
+
+            <select id="pageSize">
+
+                <option value="a4">
+                    A4
+                </option>
+
+                <option value="letter">
+                    Letter
+                </option>
+
+                <option value="legal">
+                    Legal
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="option">
+
+            <label>Orientation</label>
+
+            <select id="orientation">
+
+                <option value="p">
+                    Portrait
+                </option>
+
+                <option value="l">
+                    Landscape
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="option">
+
+            <label>Font Size</label>
+
+            <select id="fontSize">
+
+                <option value="12">12</option>
+                <option value="14">14</option>
+                <option value="16" selected>16</option>
+                <option value="18">18</option>
+                <option value="20">20</option>
+                <option value="24">24</option>
+                <option value="28">28</option>
+
+            </select>
+
+        </div>
+
+
+        <div class="option">
+
+            <label>Alignment</label>
+
+            <select id="alignment">
+
+                <option value="left">
+                    Left
+                </option>
+
+                <option value="center">
+                    Center
+                </option>
+
+                <option value="right">
+                    Right
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+
+    <!-- PASSWORD -->
+
+    <div class="passwordBox">
+
+        <div class="passwordTitle">
+            🔐 PDF Password Protection
+        </div>
+
+        <div class="passwordRow">
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter PDF password">
+
+            <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm password">
+
+        </div>
+
+        <label class="check">
+
+            <input
+                type="checkbox"
+                id="showPassword">
+
+            Show password
+
+        </label>
+
+    </div>
+
+
+    <!-- BUTTONS -->
+
+    <div class="buttons">
+
+        <button
+            class="previewBtn"
+            onclick="updatePreview()">
+
+            👁️ Preview
+
+        </button>
+
+        <button
+            class="pdfBtn"
+            onclick="makePDF()">
+
+            🔐 Create PDF
+
+        </button>
+
+        <button
+            class="downloadBtn"
+            onclick="makePDF()">
+
+            📥 Download
+
+        </button>
+
+        <button
+            class="shareBtn"
+            onclick="sharePDF()">
+
+            📤 Share
+
+        </button>
+
+        <button
+            class="clearBtn"
+            onclick="clearAll()">
+
+            🗑️ Clear
+
+        </button>
+
+    </div>
+
+
+    <div
+        class="status"
+        id="status">
+    </div>
+
+
+    <!-- PREVIEW -->
+
+    <div class="previewArea">
+
+        <div class="previewHeader">
+
+            <span>
+                📄 Live Preview
+            </span>
+
+            <span>
+                AJMEER
+            </span>
+
+        </div>
+
+        <div
+            class="paper"
+            id="paper">
+
+            آپ کا PDF text یہاں نظر آئے گا۔
+
+        </div>
+
+    </div>
+
+
+    <div class="info">
+
+        <b>🔐 Security:</b>
+        اگر password دیا گیا ہے تو PDF کو user password
+        کے ساتھ encrypt کیا جائے گا۔ jsPDF کی official
+        documentation میں userPassword، ownerPassword
+        اور permissions کی encryption support موجود ہے۔<br><br>
+
+        <b>📱 Share:</b>
+        اگر آپ کے mobile/browser میں file sharing support
+        موجود ہے تو Share button PDF کو system share menu
+        کے ذریعے بھیجنے کی کوشش کرے گا۔<br><br>
+
+        <b>⚠️ Important:</b>
+        Password بھول جانے کی صورت میں PDF recover کرنے
+        کا کوئی built-in password-recovery button نہیں ہے۔
+        Password محفوظ جگہ پر رکھیں۔
+
+    </div>
+
+</div>
+
+
+<div class="footer">
+
+    © 2026 AJMEER KHAN HACKER KING<br>
+    Secure PDF Maker
+
+</div>
+
+</div>
+
+
+<div
+    class="toast"
+    id="toast">
+</div>
+
+
+<script>
+
+/* =========================================================
+   ELEMENTS
+========================================================= */
+
+const text =
+    document.getElementById("text");
+
+const paper =
+    document.getElementById("paper");
+
+const statusBox =
+    document.getElementById("status");
+
+const password =
+    document.getElementById("password");
+
+const confirmPassword =
+    document.getElementById(
+        "confirmPassword"
+    );
+
+
+/* =========================================================
+   LIVE PREVIEW
+========================================================= */
+
+function updatePreview(){
+
+    const value =
+        text.value.trim();
+
+    paper.textContent =
+        value ||
+        "آپ کا PDF text یہاں نظر آئے گا۔";
+
+
+    paper.style.fontSize =
+        document.getElementById(
+            "fontSize"
+        ).value + "px";
+
+
+    paper.style.textAlign =
+        document.getElementById(
+            "alignment"
+        ).value;
+
+
+    if(
+        document.getElementById(
+            "orientation"
+        ).value === "l"
+    ){
+
+        paper.style.aspectRatio =
+            "1.414 / 1";
+
+    }else{
+
+        paper.style.aspectRatio =
+            "1 / 1.414";
+
+    }
+}
+
+
+text.addEventListener(
+    "input",
+    updatePreview
+);
+
+[
+    "fontSize",
+    "alignment",
+    "orientation"
+].forEach(id=>{
+
+    document
+        .getElementById(id)
+        .addEventListener(
+            "change",
+            updatePreview
+        );
+
+});
+
+
+updatePreview();
+
+
+/* =========================================================
+   SHOW PASSWORD
+========================================================= */
+
+document
+.getElementById("showPassword")
+.addEventListener(
+    "change",
+    function(){
+
+        const type =
+            this.checked
+            ? "text"
+            : "password";
+
+        password.type=type;
+
+        confirmPassword.type=type;
+
+    }
+);
+
+
+/* =========================================================
+   GET PDF
+========================================================= */
+
+function getPDF(){
+
+    if(
+        !window.jspdf ||
+        !window.jspdf.jsPDF
+    ){
+
+        showToast(
+            "❌ PDF library load نہیں ہوئی۔ Internet connection check کریں۔"
+        );
+
+        return null;
+    }
+
+
+    const {
+        jsPDF
+    } = window.jspdf;
+
+
+    const content =
+        text.value.trim();
+
+
+    if(!content){
+
+        showToast(
+            "⚠️ پہلے کچھ text لکھیں۔"
+        );
+
+        text.focus();
+
+        return null;
+    }
+
+
+    const pass =
+        password.value;
+
+    const confirm =
+        confirmPassword.value;
+
+
+    if(pass){
+
+        if(pass.length < 4){
+
+            showToast(
+                "⚠️ Password کم از کم 4 characters کا رکھیں۔"
+            );
+
+            return null;
+        }
+
+
+        if(pass !== confirm){
+
+            showToast(
+                "❌ Password دونوں جگہ ایک جیسا نہیں ہے۔"
+            );
+
+            return null;
+        }
+    }
+
+
+    const size =
+        document.getElementById(
+            "pageSize"
+        ).value;
+
+
+    const orientation =
+        document.getElementById(
+            "orientation"
+        ).value;
+
+
+    const fontSize =
+        Number(
+            document.getElementById(
+                "fontSize"
+            ).value
+        );
+
+
+    const align =
+        document.getElementById(
+            "alignment"
+        ).value;
+
+
+    /*
+       Real PDF encryption options.
+    */
+
+    const options={
+
+        orientation:
+            orientation,
+
+        unit:
+            "mm",
+
+        format:
+            size,
+
+        putOnlyUsedFonts:
+            true,
+
+        compress:
+            true
+    };
+
+
+    if(pass){
+
+        options.encryption={
+
+            userPassword:
+                pass,
+
+            ownerPassword:
+                pass +
+                "-OWNER-" +
+                crypto.randomUUID(),
+
+            userPermissions:[
+                "print"
+            ]
+        };
+    }
+
+
+    const doc =
+        new jsPDF(
+            options
+        );
+
+
+    /*
+       PDF dimensions
+    */
+
+    const pageWidth =
+        doc.internal.pageSize.getWidth();
+
+    const pageHeight =
+        doc.internal.pageSize.getHeight();
+
+
+    const margin=18;
+
+    const usableWidth =
+        pageWidth -
+        margin*2;
+
+
+    /*
+       Header
+    */
+
+    doc.setFont(
+        "helvetica",
+        "bold"
+    );
+
+    doc.setFontSize(
+        10
+    );
+
+    doc.setTextColor(
+        100,
+        116,
+        139
+    );
+
+
+    doc.text(
+        "AJMEER KHAN HACKER KING",
+        margin,
+        12
+    );
+
+
+    /*
+       Main text
+    */
+
+    doc.setFont(
+        "helvetica",
+        "normal"
+    );
+
+
+    doc.setFontSize(
+        fontSize
+    );
+
+
+    doc.setTextColor(
+        20,
+        30,
+        45
+    );
+
+
+    const lines =
+        doc.splitTextToSize(
+            content,
+            usableWidth
+        );
+
+
+    const lineHeight =
+        fontSize *
+        0.48;
+
+
+    let y=28;
+
+
+    for(
+        let i=0;
+        i<lines.length;
+        i++
+    ){
+
+        if(
+            y >
+            pageHeight - margin
+        ){
+
+            doc.addPage();
+
+            y=20;
+        }
+
+
+        let x=margin;
+
+
+        if(
+            align==="center"
+        ){
+
+            x =
+                pageWidth / 2;
+
+            doc.text(
+                lines[i],
+                x,
+                y,
+                {
+                    align:"center"
+                }
+            );
+
+        }
+
+        else if(
+            align==="right"
+        ){
+
+            x =
+                pageWidth -
+                margin;
+
+            doc.text(
+                lines[i],
+                x,
+                y,
+                {
+                    align:"right"
+                }
+            );
+
+        }
+
+        else{
+
+            doc.text(
+                lines[i],
+                x,
+                y
+            );
+
+        }
+
+
+        y+=lineHeight;
+    }
+
+
+    /*
+       Footer
+    */
+
+    const pages =
+        doc.getNumberOfPages();
+
+
+    for(
+        let p=1;
+        p<=pages;
+        p++
+    ){
+
+        doc.setPage(p);
+
+        doc.setFontSize(8);
+
+        doc.setTextColor(
+            120,
+            130,
+            145
+        );
+
+        doc.text(
+            "Ajmeer Khan Hacker King • Secure PDF",
+            pageWidth/2,
+            pageHeight-8,
+            {
+                align:"center"
+            }
+        );
+
+        doc.text(
+            `${p} / ${pages}`,
+            pageWidth-margin,
+            pageHeight-8,
+            {
+                align:"right"
+            }
+        );
+    }
+
+
+    return doc;
+}
+
+
+/* =========================================================
+   CREATE / DOWNLOAD PDF
+========================================================= */
+
+function makePDF(){
+
+    statusBox.textContent =
+        "⏳ PDF تیار ہو رہی ہے...";
+
+
+    const doc =
+        getPDF();
+
+
+    if(!doc){
+
+        statusBox.textContent="";
+
+        return;
+    }
+
+
+    const filename =
+        "Ajmeer-Khan-Hacker-King-Secure.pdf";
+
+
+    try{
+
+        doc.save(
+            filename
+        );
+
+
+        statusBox.textContent =
+            "✅ PDF successfully downloaded.";
+
+        showToast(
+            "✅ PDF تیار اور download ہو گئی۔"
+        );
+
+    }catch(error){
+
+        console.error(error);
+
+        statusBox.textContent =
+            "❌ PDF بنانے میں مسئلہ آیا۔";
+
+        showToast(
+            "❌ PDF create نہیں ہو سکی۔"
+        );
+    }
+}
+
+
+/* =========================================================
+   SHARE PDF
+========================================================= */
+
+async function sharePDF(){
+
+    const doc =
+        getPDF();
+
+
+    if(!doc){
+
+        return;
+    }
+
+
+    try{
+
+        const blob =
+            doc.output(
+                "blob"
+            );
+
+
+        const file =
+            new File(
+                [
+                    blob
+                ],
+                "Ajmeer-Khan-Hacker-King-Secure.pdf",
+                {
+                    type:
+                        "application/pdf"
+                }
+            );
+
+
+        /*
+           Mobile browsers supporting
+           Web Share Level 2.
+        */
+
+        if(
+            navigator.share &&
+            navigator.canShare &&
+            navigator.canShare({
+                files:[file]
+            })
+        ){
+
+            await navigator.share({
+
+                title:
+                    "Ajmeer Khan Hacker King",
+
+                text:
+                    "Secure PDF",
+
+                files:[
+                    file
+                ]
+
+            });
+
+
+            showToast(
+                "📤 PDF share menu کھل گیا۔"
+            );
+
+            return;
+        }
+
+
+        /*
+           Fallback:
+           download the file if direct
+           file sharing isn't available.
+        */
+
+        const url =
+            URL.createObjectURL(
+                blob
+            );
+
+
+        const link =
+            document.createElement(
+                "a"
+            );
+
+
+        link.href=url;
+
+        link.download =
+            "Ajmeer-Khan-Hacker-King-Secure.pdf";
+
+
+        link.click();
+
+
+        setTimeout(
+            ()=>{
+                URL.revokeObjectURL(
+                    url
+                );
+            },
+            2000
+        );
+
+
+        showToast(
+            "📥 Direct file sharing اس browser میں available نہیں؛ PDF download کر دی گئی۔"
+        );
+
+    }catch(error){
+
+        if(
+            error.name ===
+            "AbortError"
+        ){
+
+            return;
+        }
+
+
+        console.error(error);
+
+        showToast(
+            "❌ Share نہیں ہو سکی۔"
+        );
+    }
+}
+
+
+/* =========================================================
+   CLEAR
+========================================================= */
+
+function clearAll(){
+
+    text.value="";
+    password.value="";
+    confirmPassword.value="";
+
+    updatePreview();
+
+    statusBox.textContent="";
+
+    showToast(
+        "🗑️ سب صاف کر دیا گیا۔"
+    );
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+let toastTimer;
+
+function showToast(message){
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.textContent =
+        message;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(
+            ()=>{
+                toast.classList.remove(
+                    "show"
+                );
+            },
+            3000
+        );
+}
+
+</script>
+
+</body>
+</html>
